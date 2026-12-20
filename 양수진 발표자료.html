@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[충격] 현대인에게 햄스터가 필요한 이유.ppt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff9e6;
+      --black: #111111;
+      --white: #ffffff;
+      --yellow: #ffe600;
+      --pink: #ff3b8d;
+      --lime: #b8ff00;
+      --cyan: #00e5ff;
+      --orange: #ff7a00;
+      --purple: #9d4edd;
+      --red: #ff2a2a;
+      --win-gray: #c0c0c0;
+      --win-blue: #000080;
+      --border: 4px solid var(--black);
+      --shadow: 6px 6px 0px var(--black);
+      --shadow-sm: 4px 4px 0px var(--black);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#11111122 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--black);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Breaking News Ticker */
+    .ticker-wrap {
+      background: var(--red);
+      color: var(--white);
+      border-bottom: var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-badge {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 2px 8px;
+      border: 2px solid var(--black);
+      margin-right: 8px;
+      font-weight: 900;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 110px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1020px;
+      min-height: 580px;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 10px 10px 0px var(--black);
+      padding: 32px 36px;
+      position: relative;
+      animation: popIn 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .slide-tag {
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      background: var(--yellow);
+      border: 3px solid var(--black);
+      box-shadow: 3px 3px 0 var(--black);
+      padding: 4px 14px;
+      font-family: 'Jua', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .slide-num-badge {
+      position: absolute;
+      top: -18px;
+      right: 24px;
+      background: var(--black);
+      color: var(--lime);
+      border: 3px solid var(--black);
+      padding: 4px 12px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .meme-title {
+      font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .highlight-yellow {
+      background: var(--yellow);
+      padding: 0 8px;
+      border: 3px solid var(--black);
+      display: inline-block;
+      transform: rotate(-1deg);
+    }
+
+    .highlight-pink {
+      background: var(--pink);
+      color: var(--white);
+      padding: 0 8px;
+      border: 3px solid var(--black);
+      display: inline-block;
+      transform: rotate(1deg);
+    }
+
+    .highlight-lime {
+      background: var(--lime);
+      padding: 0 8px;
+      border: 3px solid var(--black);
+      display: inline-block;
+    }
+
+    /* Slide 1: YouTube Thumbnail Vibe */
+    .slide-1 {
+      background: linear-gradient(135deg, #ffe600 0%, #ff9900 100%);
+    }
+
+    .yt-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .yt-headline {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.15;
+      color: var(--white);
+      -webkit-text-stroke: 2.5px var(--black);
+      text-shadow: 5px 5px 0 var(--black);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .yt-sub {
+      background: var(--black);
+      color: var(--lime);
+      display: inline-block;
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 900;
+      border: 3px solid var(--white);
+      box-shadow: 5px 5px 0 var(--black);
+      margin-bottom: 20px;
+      transform: rotate(-1.5deg);
+    }
+
+    .yt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--white);
+      border: 3px solid var(--black);
+      box-shadow: 3px 3px 0 var(--black);
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .hamster-hero-box {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 8px 8px 0 var(--black);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      transform: rotate(2deg);
+    }
+
+    .speech-bubble {
+      background: var(--cyan);
+      border: 3px solid var(--black);
+      box-shadow: 4px 4px 0 var(--black);
+      padding: 8px 14px;
+      font-family: 'Jua', sans-serif;
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .yt-bar {
+      margin-top: 22px;
+      background: var(--white);
+      border: 3px solid var(--black);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    /* Slide 2: Drake Meme */
+    .drake-grid {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .drake-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drake-face {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-right: var(--border);
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 26px;
+      text-align: center;
+    }
+
+    .drake-nope .drake-face {
+      background: #ffd6d6;
+      color: var(--red);
+    }
+
+    .drake-yes .drake-face {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    .drake-content {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      background: var(--white);
+    }
+
+    .drake-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .drake-content li {
+      line-height: 1.5;
+    }
+
+    /* Slide 3: Expanding Brain Meme */
+    .brain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .brain-row {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .brain-text {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      word-break: keep-all;
+    }
+
+    .brain-lv {
+      font-family: 'Jua', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .brain-desc {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .brain-img {
+      border-left: var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .b1 .brain-text { background: #f3f3f3; }
+    .b1 .brain-img { background: #dcdcdc; }
+    .b2 .brain-text { background: #fff4b8; }
+    .b2 .brain-img { background: var(--yellow); }
+    .b3 .brain-text { background: #d6fbff; }
+    .b3 .brain-img { background: var(--cyan); }
+    .b4 .brain-text { background: #20003d; color: var(--white); }
+    .b4 .brain-lv { color: var(--lime); }
+    .b4 .brain-img { background: linear-gradient(135deg, #ff3b8d, #9d4edd, #00e5ff); color: var(--white); }
+
+    /* Slide 4: 2-Column Meme Cards */
+    .meme-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      flex: 1;
+    }
+
+    .meme-card {
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: keep-all;
+    }
+
+    .meme-card.card-room {
+      background: #e6f9ff;
+    }
+
+    .meme-card.card-zen {
+      background: #f5e8ff;
+    }
+
+    .card-header-badge {
+      display: inline-block;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 5px 12px;
+      font-family: 'Jua', sans-serif;
+      font-size: 16px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .meme-card h3 {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 24px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .meme-box-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .meme-quote {
+      margin-top: 16px;
+      background: var(--white);
+      border: 3px solid var(--black);
+      padding: 12px 14px;
+      font-family: 'Jua', sans-serif;
+      font-size: 16px;
+      box-shadow: 3px 3px 0 var(--black);
+    }
+
+    /* Slide 5: RPG Character Select */
+    .rpg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+
+    .rpg-card {
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      background: var(--white);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      word-break: keep-all;
+    }
+
+    .rpg-card.picked {
+      background: #f3ffe0;
+      box-shadow: 8px 8px 0 var(--black);
+      transform: translateY(-4px);
+    }
+
+    .pick-ribbon {
+      position: absolute;
+      top: -14px;
+      right: 12px;
+      background: var(--pink);
+      color: var(--white);
+      border: 3px solid var(--black);
+      padding: 3px 10px;
+      font-weight: 900;
+      font-size: 13px;
+      transform: rotate(3deg);
+    }
+
+    .rpg-avatar {
+      font-size: 46px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .rpg-name {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .rpg-class {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--black);
+      color: var(--white);
+      padding: 3px 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-row {
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .stat-label {
+      display: inline-block;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      padding: 1px 6px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .stat-bar-bg {
+      height: 10px;
+      background: #e0e0e0;
+      border: 2px solid var(--black);
+      margin-top: 4px;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--pink);
+    }
+
+    .rpg-card.picked .stat-bar-fill {
+      background: #16a34a;
+    }
+
+    /* Slide 6: Windows 98 Error Popup */
+    .slide-6 {
+      background: #008080;
+    }
+
+    .win98-window {
+      background: var(--win-gray);
+      border-top: 4px solid #ffffff;
+      border-left: 4px solid #ffffff;
+      border-right: 4px solid #404040;
+      border-bottom: 4px solid #404040;
+      box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.65);
+      margin: auto 0;
+    }
+
+    .win98-titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: var(--white);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .win98-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win98-btn-mini {
+      width: 22px;
+      height: 20px;
+      background: var(--win-gray);
+      color: var(--black);
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .win98-body {
+      padding: 24px 26px;
+    }
+
+    .win98-alert-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .win98-icon {
+      font-size: 46px;
+      flex-shrink: 0;
+    }
+
+    .win98-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .win98-item {
+      background: var(--white);
+      border: 3px solid var(--black);
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .win98-onewelfare {
+      background: var(--yellow);
+      border: 3px solid var(--black);
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .win98-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .win98-ok {
+      background: var(--win-gray);
+      border-top: 3px solid #fff;
+      border-left: 3px solid #fff;
+      border-right: 3px solid #404040;
+      border-bottom: 3px solid #404040;
+      padding: 8px 28px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .win98-ok:active {
+      border-top: 3px solid #404040;
+      border-left: 3px solid #404040;
+      border-right: 3px solid #fff;
+      border-bottom: 3px solid #fff;
+    }
+
+    /* Slide 7: Ending */
+    .slide-7 {
+      background: linear-gradient(135deg, #b8ff00 0%, #00e5ff 100%);
+      text-align: center;
+    }
+
+    .ending-wrap {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ending-box {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 8px 8px 0 var(--black);
+      padding: 24px 28px;
+      max-width: 780px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .seed-btn {
+      background: var(--pink);
+      color: var(--white);
+      border: var(--border);
+      box-shadow: 6px 6px 0 var(--black);
+      padding: 16px 32px;
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .seed-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--black);
+    }
+
+    .seed-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .seed-counter {
+      background: var(--black);
+      color: var(--yellow);
+      padding: 6px 16px;
+      font-weight: 900;
+      font-size: 15px;
+      border: 3px solid var(--white);
+    }
+
+    /* Bottom Dock (Controls + SFX Pad) */
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--black);
+      color: var(--white);
+      border-top: 4px solid var(--yellow);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 60;
+    }
+
+    .nav-group, .sfx-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-btn {
+      background: var(--white);
+      color: var(--black);
+      border: 3px solid var(--black);
+      box-shadow: 3px 3px 0 var(--yellow);
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .dock-btn:hover {
+      background: var(--yellow);
+    }
+
+    .dock-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--yellow);
+    }
+
+    .dock-btn.sfx {
+      background: #222;
+      color: var(--lime);
+      border: 2px solid var(--lime);
+      box-shadow: 2px 2px 0 var(--lime);
+    }
+
+    .dock-btn.sfx:hover {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    .progress-text {
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--yellow);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* Falling Sunflower Seed Particles */
+    .seed-particle {
+      position: fixed;
+      top: -40px;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 100;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(540deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .slide {
+        padding: 24px 18px;
+        min-height: auto;
+      }
+      .yt-layout,
+      .meme-two-col,
+      .rpg-grid {
+        grid-template-columns: 1fr;
+      }
+      .drake-row {
+        grid-template-columns: 1fr;
+      }
+      .drake-face {
+        border-right: none;
+        border-bottom: var(--border);
+        padding: 10px;
+      }
+      .brain-row {
+        grid-template-columns: 1fr 90px;
+      }
+      .dock {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Breaking News Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-badge">속보</span> 원룸 자취생 멘탈 관리 비결, 알고 보니 햄스터로 밝혀져... 충격 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="ticker-badge">긴급</span> 햄스터볼·얕은 베딩 즉시 압수 권고... 햄찌들 "굴 파고 싶다" 시위 중 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="ticker-badge">팩트</span> 야행성 햄찌, 퇴근 후 기상하며 직장인·대학생과 완벽한 워라밸 달성 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="ticker-badge">속보</span> 원룸 자취생 멘탈 관리 비결, 알고 보니 햄스터로 밝혀져... 충격 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="ticker-badge">긴급</span> 햄스터볼·얕은 베딩 즉시 압수 권고... 햄찌들 "굴 파고 싶다" 시위 중 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="ticker-badge">팩트</span> 야행성 햄찌, 퇴근 후 기상하며 직장인·대학생과 완벽한 워라밸 달성 &nbsp;&nbsp;|&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- Main Slide Stage -->
+  <main class="stage">
+    <!-- SLIDE 1: Cover -->
+    <section class="slide slide-1 active" data-slide="1">
+      <div class="slide-tag">🔥 오늘의 갓생 발표</div>
+      <div class="slide-num-badge">SLIDE 1 / 7</div>
+
+      <div class="yt-layout">
+        <div>
+          <div class="yt-sub">[충격 실화] 개·고양이만 반려동물? ㄴㄴ</div>
+          <h1 class="yt-headline">현대인 멘탈,<br>결국 햄스터가<br>답이었다?! 🐹</h1>
+          <div class="yt-pills">
+            <span class="pill">#1인가구_필수시청</span>
+            <span class="pill">#원룸최적화</span>
+            <span class="pill">#도파민디톡스</span>
+            <span class="pill">#원웰페어</span>
+          </div>
+        </div>
+
+        <div class="hamster-hero-box">
+          <div class="speech-bubble">"어이 집사, 해바라기씨 가져왔냐?"</div>
+          <!-- Custom Sunglasses Hamster SVG -->
+          <svg viewBox="0 0 220 200" width="190" height="170" aria-label="선글라스 낀 햄스터">
+            <!-- Ears -->
+            <circle cx="52" cy="52" r="24" fill="#e6a96b" stroke="#111" stroke-width="5"/>
+            <circle cx="52" cy="52" r="12" fill="#ffb3c1"/>
+            <circle cx="168" cy="52" r="24" fill="#e6a96b" stroke="#111" stroke-width="5"/>
+            <circle cx="168" cy="52" r="12" fill="#ffb3c1"/>
+            <!-- Body/Head -->
+            <ellipse cx="110" cy="115" rx="78" ry="68" fill="#f3c188" stroke="#111" stroke-width="5"/>
+            <!-- Chubby Cheeks -->
+            <circle cx="54" cy="128" r="26" fill="#fff3e0" stroke="#111" stroke-width="4"/>
+            <circle cx="166" cy="128" r="26" fill="#fff3e0" stroke="#111" stroke-width="4"/>
+            <!-- Belly -->
+            <ellipse cx="110" cy="148" rx="44" ry="30" fill="#fff8ee"/>
+            <!-- Deal With It Sunglasses -->
+            <rect x="48" y="82" width="52" height="24" rx="4" fill="#111" stroke="#111" stroke-width="3"/>
+            <rect x="120" y="82" width="52" height="24" rx="4" fill="#111" stroke="#111" stroke-width="3"/>
+            <line x1="100" y1="92" x2="120" y2="92" stroke="#111" stroke-width="6"/>
+            <line x1="56" y1="90" x2="72" y2="90" stroke="#fff" stroke-width="4"/>
+            <line x1="128" y1="90" x2="144" y2="90" stroke="#fff" stroke-width="4"/>
+            <!-- Nose & Mouth -->
+            <polygon points="103,115 117,115 110,124" fill="#ff5c8a" stroke="#111" stroke-width="3"/>
+            <path d="M98 130 Q110 140 122 130" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            <!-- Paws holding sunflower seed -->
+            <ellipse cx="86" cy="162" rx="14" ry="10" fill="#ffd6a5" stroke="#111" stroke-width="4"/>
+            <ellipse cx="134" cy="162" rx="14" ry="10" fill="#ffd6a5" stroke="#111" stroke-width="4"/>
+            <ellipse cx="110" cy="158" rx="10" ry="16" fill="#333" stroke="#111" stroke-width="3"/>
+            <line x1="110" y1="144" x2="110" y2="172" stroke="#fff" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="yt-bar">
+        <span>▶ 조회수 999만회 · 1분 전 업로드</span>
+        <span>👍 좋아요 100만 &nbsp;|&nbsp; 💬 댓글 "당장 베딩 주문함" &nbsp;|&nbsp; ⌨️ 방향키(←/→)로 넘기기</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Drake Meme -->
+    <section class="slide" data-slide="2">
+      <div class="slide-tag">🚨 편견 파괴 팩트체크</div>
+      <div class="slide-num-badge">SLIDE 2 / 7</div>
+
+      <h2 class="meme-title">아직도 햄스터가 <span class="highlight-pink">관상용 쪼꼬미</span>인 줄 암?</h2>
+
+      <div class="drake-grid">
+        <div class="drake-row drake-nope">
+          <div class="drake-face">
+            <span style="font-size:48px;">🙅‍♂️</span>
+            <span>절대 사절</span>
+          </div>
+          <div class="drake-content">
+            <ul>
+              <li>❌ "그냥 좁은 철창에 톱밥 깔고 키우는 거 아님?"</li>
+              <li>❌ 햄스터 볼 굴리기, 얕은 베딩, 개·고양이 옆에 두기 → <strong>철창 갉기 등 만성 스트레스 폭발!</strong></li>
+              <li>❌ "외로우니까 친구 넣어줘야지~" → <strong>모든 햄스터는 1햄 1케이지 단독 생활이 국룰!</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="drake-row drake-yes">
+          <div class="drake-face">
+            <span style="font-size:48px;">👉😎</span>
+            <span>이게 진짜 팩트</span>
+          </div>
+          <div class="drake-content">
+            <ul>
+              <li>✅ <strong>감정과 판단력 보유:</strong> 환경이 좋으면 낙관적, 열악하면 비관적으로 변하는 섬세한 생명체!</li>
+              <li>✅ <strong>본능 존중 필수:</strong> 깊은 굴 파기, 먹이 탐색, 은신처가 있어야 뇌 발달 &amp; 심리 안정 MAX</li>
+              <li>✅ <strong>현대인 맞춤 야행성:</strong> 낮엔 꿀잠 자고 내가 퇴근·하교할 저녁에 기상하는 완벽한 리듬!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Expanding Brain Meme -->
+    <section class="slide" data-slide="3">
+      <div class="slide-tag">🧠 뇌 확장 밈: 이유 ① &amp; ②</div>
+      <div class="slide-num-badge">SLIDE 3 / 7</div>
+
+      <h2 class="meme-title">햄스터 키우면 <span class="highlight-yellow">무너진 갓생</span>이 복구되는 과정</h2>
+
+      <div class="brain-list">
+        <div class="brain-row b1">
+          <div class="brain-text">
+            <div class="brain-lv">Lv.1 침대와 물아일체 상태</div>
+            <div class="brain-desc">무기력하게 누워서 폰만 보다가 하루 삭제됨. "오늘 뭐 했더라...?"</div>
+          </div>
+          <div class="brain-img">🫠<span style="font-size:12px;">뇌 정지</span></div>
+        </div>
+
+        <div class="brain-row b2">
+          <div class="brain-text">
+            <div class="brain-lv">Lv.2 강제 갓생 루틴 발동</div>
+            <div class="brain-desc">"내일 아침 기대할 거리" 생성! 매일 물·밥 챙기는 소소한 과업이 무너진 일상에 규칙성을 심어줌.</div>
+          </div>
+          <div class="brain-img">⏰<span style="font-size:12px;">루틴 복구</span></div>
+        </div>
+
+        <div class="brain-row b3">
+          <div class="brain-text">
+            <div class="brain-lv">Lv.3 비판단적(Non-judgemental) 힐링</div>
+            <div class="brain-desc">남 눈치·평가 1도 없는 순수한 존재! 조건 없이 나를 반겨주는 작은 생명을 돌보며 정서적 안정감 UP.</div>
+          </div>
+          <div class="brain-img">✨<span style="font-size:12px;">멘탈 방패</span></div>
+        </div>
+
+        <div class="brain-row b4">
+          <div class="brain-text">
+            <div class="brain-lv">Lv.4 사육장 풀빌라 건축가 (자기효능감 MAX)</div>
+            <div class="brain-desc">풍부화 시설 제작 + 사육장 꾸미기 + 행동 관찰 = 스트레스·우울감 ↓, 자존감 ↑, 자율신경계 안정화!</div>
+          </div>
+          <div class="brain-img">🌌🧠<span style="font-size:12px;">우주 초월</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 1-Person Household & Mindfulness -->
+    <section class="slide" data-slide="4">
+      <div class="slide-tag">🏠 자취생 생존기: 이유 ③ &amp; ④</div>
+      <div class="slide-num-badge">SLIDE 4 / 7</div>
+
+      <h2 class="meme-title">원룸 고독감 박살 + <span class="highlight-lime">강제 도파민 디톡스</span></h2>
+
+      <div class="meme-two-col">
+        <div class="meme-card card-room">
+          <div>
+            <div class="card-header-badge">③ 1인 가구 현실 고독감 완충재</div>
+            <h3>원룸에 댕냥이는 벅차지만<br>햄찌는 가능하다! 🏢</h3>
+            <div class="meme-box-list">
+              <div>• 혼자 사는 1인 가구일수록 반려동물과 함께할 때 고독감·우울감 완화 효과가 뚜렷함.</div>
+              <div>• 개·고양이는 층간소음, 넓은 공간, 산책 시간, 높은 양육비 때문에 자취생에겐 현실 장벽이 높음.</div>
+              <div>• 햄스터는 <strong>적정 사육장 공간만 확보하면 소음·분리불안 ZERO!</strong> 도시 1인 가구 최고의 지속 가능한 동반자.</div>
+            </div>
+          </div>
+          <div class="meme-quote">💬 자취생 A씨: "퇴근하고 문 열었는데 쳇바퀴 도는 소리 들리면 외로움 싹 사라짐 ㄹㅇ"</div>
+        </div>
+
+        <div class="meme-card card-zen">
+          <div>
+            <div class="card-header-badge">④ 관찰을 통한 마음챙김(Mindfulness)</div>
+            <h3>숏폼 중독 현대인의<br>최고급 멍때리기 🧘‍♀️</h3>
+            <div class="meme-box-list">
+              <div>• 피식 동물인 햄스터는 아픔을 숨기는 본능이 강해, <strong>먹이량과 행동의 미세한 변화</strong>를 조용히 살피는 게 핵심!</div>
+              <div>• 억지로 만지기보다 기다리고 존중해야 신뢰가 쌓이는 '관찰의 돌봄'.</div>
+              <div>• 자극적인 폰 화면을 끄고 작은 생명에게 집중하는 순간 = <strong>최고의 마음챙김 &amp; 공감 능력 확장.</strong></div>
+            </div>
+          </div>
+          <div class="meme-quote">💬 햄집사 B씨: "릴스 1시간 볼 시간에 햄찌 볼주머니 채우는 거 구경하면 잡생각 끝"</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: RPG Character Select -->
+    <section class="slide" data-slide="5">
+      <div class="slide-tag">🎮 CHARACTER SELECT</div>
+      <div class="slide-num-badge">SLIDE 5 / 7</div>
+
+      <h2 class="meme-title">반려동물 <span class="highlight-yellow">스펙 비교표</span> (원룸 메타 기준)</h2>
+
+      <div class="rpg-grid">
+        <!-- Dog -->
+        <div class="rpg-card">
+          <div class="rpg-avatar">🐶</div>
+          <div class="rpg-name">반려견 (Dog)</div>
+          <div class="rpg-class">외향형 탱커 · 산책 필수</div>
+
+          <div class="stat-row">
+            <span class="stat-label">정서적 기제</span><br>
+            산책을 통한 신체 활동, 사회적 교류, 강한 신체적 교감
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">주거·소음 제약: 높음</span>
+            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:92%;"></div></div>
+            짖음, 넓은 활동 반경, 매일 산책 필수
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">활동 시간대</span><br>
+            주행성 (보호자 부재 시 분리불안 위험)
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">주요 리스크</span><br>
+            산책 부족, 분리불안
+          </div>
+        </div>
+
+        <!-- Cat -->
+        <div class="rpg-card">
+          <div class="rpg-avatar">🐱</div>
+          <div class="rpg-name">반려묘 (Cat)</div>
+          <div class="rpg-class">독립형 딜러 · 캣타워 필수</div>
+
+          <div class="stat-row">
+            <span class="stat-label">정서적 기제</span><br>
+            독립적 공존, 신체 접촉(그르릉거림 등)을 통한 정서적 이완
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">주거·소음 제약: 중간</span>
+            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:60%; background:#ff7a00;"></div></div>
+            수직 공간 확보 필요, 털 날림
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">활동 시간대</span><br>
+            박명성 (새벽·저녁 우다다 활동)
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">주요 리스크</span><br>
+            환경 단조로움, 스트레스성 질환
+          </div>
+        </div>
+
+        <!-- Hamster -->
+        <div class="rpg-card picked">
+          <div class="pick-ribbon">⭐ 원룸 1티어 PICK!</div>
+          <div class="rpg-avatar">🐹</div>
+          <div class="rpg-name">반려 햄스터</div>
+          <div class="rpg-class" style="background:#16a34a;">원룸 특화 힐러 · 루틴 장인</div>
+
+          <div class="stat-row">
+            <span class="stat-label">정서적 기제</span><br>
+            환경 풍부화 설계, 세밀한 행동 관찰, 매일의 돌봄 루틴 형성
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">주거·소음 제약: 낮음</span>
+            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:22%;"></div></div>
+            적정 사육장 확보 시 원룸·오피스텔 찰떡!
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">활동 시간대</span><br>
+            야행성·박명성 (퇴근·하교 후 저녁 리듬 완벽 일치!)
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">주요 리스크</span><br>
+            좁은 케이지·얕은 베딩, <strong>병원 미진료율 65.9%</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Windows 98 Error Popup -->
+    <section class="slide slide-6" data-slide="6">
+      <div class="slide-tag" style="background:#ff2a2a; color:#fff;">⚠️ STOP! 현실 팩트체크</div>
+      <div class="slide-num-badge">SLIDE 6 / 7</div>
+
+      <div class="win98-window">
+        <div class="win98-titlebar">
+          <span>⚠️ 치명적 경고 - 원웰페어(One_Welfare.exe)</span>
+          <div class="win98-btns">
+            <div class="win98-btn-mini">_</div>
+            <div class="win98-btn-mini">□</div>
+            <div class="win98-btn-mini">X</div>
+          </div>
+        </div>
+
+        <div class="win98-body">
+          <div class="win98-alert-head">
+            <div class="win98-icon">⛔</div>
+            <div>
+              <h2 style="font-family:'Black Han Sans',sans-serif; font-size:26px; margin-bottom:4px;">잠깐! 키우기만 하면 무조건 행복해질까? (아님)</h2>
+              <p style="font-weight:700; font-size:15px;">아래 3가지 조건을 무시하면 집사 멘탈도 같이 블루스크린 뜹니다.</p>
+            </div>
+          </div>
+
+          <div class="win98-list">
+            <div class="win98-item">
+              <strong>1. 과도한 의존 &amp; 불안 애착 주의:</strong> 인간관계를 회피하는 수단으로만 지나치게 의존하면 오히려 우울감이 높아질 수 있음.
+            </div>
+            <div class="win98-item">
+              <strong>2. 복지 결핍 = 집사 죄책감 부메랑:</strong> 정보 부족으로 방치하면 이상 행동·질병 유발! 실제로 <strong>햄스터 보호자 65.9%가 동물병원을 단 한 번도 안 갔다는 충격 현실</strong> → 소동물 의료 접근성과 공부 필수!
+            </div>
+            <div class="win98-item">
+              <strong>3. 짧은 수명(2~3년)과 필연적 이별:</strong> 깊은 애도를 겪게 되지만, 탄생부터 노화·임종까지 존엄하게 배웅하는 과정은 생명의 유한함에 대한 성숙을 남김.
+            </div>
+          </div>
+
+          <div class="win98-onewelfare">
+            💡 핵심 공식 [원웰페어 / One Welfare]: 햄스터의 복지가 100% 충족될 때, 비로소 인간의 행복도 완성된다!
+          </div>
+
+          <div class="win98-actions">
+            <button class="win98-ok" onclick="playSfx('fact'); nextSlide();">네, 제대로 공부하고 모시겠습니다 (확인)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Ending -->
+    <section class="slide slide-7" data-slide="7">
+      <div class="slide-tag" style="background:#111; color:#ffe600;">🏁 FINALE</div>
+      <div class="slide-num-badge">SLIDE 7 / 7</div>
+
+      <div class="ending-wrap">
+        <h2 class="meme-title" style="margin-bottom:4px;">
+          햄스터는 댕냥이의<br>
+          <span class="highlight-pink">'저렴한 대체재'가 아니다!</span>
+        </h2>
+
+        <div class="ending-box">
+          1인 가구와 원룸이 일상이 된 현대 사회에서, 햄스터는 <strong>규칙적인 루틴 · 비판단적 위로 · 환경 설계의 성취감 · 마음챙김</strong>을 모두 선물하는 독보적인 존재다.<br><br>
+          야행성 리듬과 굴 파기 본능, 단독 생활 원칙을 이해하고 <strong>쾌적한 풀빌라(풍부화 환경)</strong>를 선물해 준다면, 햄스터는 짧은 생애 동안 우리의 메마른 일상에 온기를 불어넣는 <strong>가장 섬세한 동반자</strong>가 되어줄 것이다. 🐹✨
+        </div>
+
+        <button class="seed-btn" onclick="throwSeeds()">🌻 해바라기씨 투척하고 발표 끝내기!</button>
+        <div class="seed-counter" id="seedCounter">누적 조공 해바라기씨: 0개</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Dock -->
+  <footer class="dock">
+    <div class="nav-group">
+      <button class="dock-btn" onclick="prevSlide()">◀ 이전</button>
+      <span class="progress-text" id="progressText">1 / 7</span>
+      <button class="dock-btn" onclick="nextSlide()">다음 ▶</button>
+    </div>
+
+    <div class="sfx-group">
+      <button class="dock-btn sfx" onclick="playSfx('drum')">🥁 두둥탁</button>
+      <button class="dock-btn sfx" onclick="playSfx('clap')">👏 짝짝짝</button>
+      <button class="dock-btn sfx" onclick="playSfx('fact')">🚨 팩트폭격</button>
+      <button class="dock-btn sfx" onclick="throwSeeds()">🌻 씨앗폭격</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressText = document.getElementById('progressText');
+    let current = 0;
+    let seedCount = 0;
+
+    function showSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slides.length) index = slides.length - 1;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      progressText.textContent = `${current + 1} / ${slides.length}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      showSlide(current + 1);
+    }
+
+    function prevSlide() {
+      showSlide(current - 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        if (e.key === ' ') e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      }
+    });
+
+    // Offline Web Audio API Sound Effects
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+
+      if (type === 'drum') {
+        // Ba-dum-tss!
+        const hit = (time, freq, dur) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, time);
+          osc.frequency.exponentialRampToValueAtTime(40, time + dur);
+          gain.gain.setValueAtTime(0.5, time);
+          gain.gain.exponentialRampToValueAtTime(0.01, time + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + dur);
+        };
+        hit(now, 150, 0.14);
+        hit(now + 0.16, 110, 0.18);
+
+        // Cymbal noise
+        const bufferSize = ctx.sampleRate * 0.35;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 5000;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.25, now + 0.34);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now + 0.34);
+      } else if (type === 'clap') {
+        for (let c = 0; c < 4; c++) {
+          const t = now + c * 0.11;
+          const bufferSize = ctx.sampleRate * 0.08;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.35, t);
+          gain.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(t);
+        }
+      } else if (type === 'fact') {
+        // Airhorn / Alert siren
+        [0, 0.18].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(620, now + offset);
+          osc.frequency.linearRampToValueAtTime(440, now + offset + 0.15);
+          gain.gain.setValueAtTime(0.18, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.16);
+        });
+      }
+    }
+
+    function throwSeeds() {
+      seedCount += 10;
+      const counter = document.getElementById('seedCounter');
+      if (counter) counter.textContent = `누적 조공 해바라기씨: ${seedCount}개 🐹💕`;
+      playSfx('clap');
+
+      const icons = ['🌻', '🐹', '✨', '🥜', '💛'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'seed-particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 96 + 'vw';
+        el.style.animationDuration = (1.4 + Math.random() * 1.4) + 's';
+        el.style.fontSize = (22 + Math.random() * 18) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
